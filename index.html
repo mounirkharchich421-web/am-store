@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AM Store</title>
+<meta name="description" content="AM Store — هوديز وملابس. الطلب عبر واتساب.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="AM Store">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="am-header">
+  <img class="am-logo" src="icons/icon-192.png" alt="AM Store" width="56" height="56">
+  <div class="am-header-txt">
+    <span class="am-brand">AM STORE</span>
+    <span class="am-tag">Wear your style</span>
+  </div>
+  <button id="adminToggle" class="am-gear" type="button" aria-label="وضع التعديل" title="وضع التعديل">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5m7.43-2.53a7.7 7.7 0 0 0 0-1.94l2-1.55a.5.5 0 0 0 .12-.62l-1.9-3.28a.5.5 0 0 0-.6-.22l-2.35.95a7.4 7.4 0 0 0-1.68-.98l-.36-2.5a.5.5 0 0 0-.49-.42h-3.8a.5.5 0 0 0-.49.42l-.36 2.5a7.4 7.4 0 0 0-1.68.98L6.5 5.36a.5.5 0 0 0-.6.22L4 8.86a.5.5 0 0 0 .12.62l2 1.55a7.7 7.7 0 0 0 0 1.94l-2 1.55a.5.5 0 0 0-.12.62l1.9 3.28a.5.5 0 0 0 .6.22l2.35-.95a7.4 7.4 0 0 0 1.68.98l.36 2.5a.5.5 0 0 0 .49.42h3.8a.5.5 0 0 0 .49-.42l.36-2.5a7.4 7.4 0 0 0 1.68-.98l2.35.95a.5.5 0 0 0 .6-.22l1.9-3.28a.5.5 0 0 0-.12-.62Z"/></svg>
+  </button>
+</header>
+
+<main class="am-main">
+  <section class="am-hero">
+    <h1>هوديز وملابس، ستايل بسيط</h1>
+    <p>اختار اللي عجبك، والطلب كيتفق عليه فواتساب.</p>
+  </section>
+
+  <button id="installBtn" class="am-install" type="button" hidden>
+    <span class="am-install-ico" aria-hidden="true">↓</span>
+    <span>نزّل التطبيق فالتليفون</span>
+  </button>
+
+  <p id="draftNotice" class="am-notice">
+    هاد النسخة نموذج: المنتجات والصور والأثمنة مؤقتة. بدلهم من <b>وضع التعديل</b> (الترس فوق).
+  </p>
+
+  <div id="adminBar" class="am-adminbar" hidden>
+    <button id="addBtn" class="am-btn am-btn-light" type="button">+ زيد منتج</button>
+    <button id="resetBtn" class="am-btn am-btn-ghost" type="button">رجّع النموذج</button>
+    <button id="exitAdmin" class="am-btn am-btn-ghost" type="button">خروج</button>
+  </div>
+
+  <section id="grid" class="am-grid" aria-label="المنتجات"></section>
+  <p id="emptyMsg" class="am-empty" hidden>ما كاين حتى منتج. زيد واحد من <b>وضع التعديل</b>.</p>
+</main>
+
+<footer class="am-footer">
+  <a class="am-btn am-btn-wa" id="waFooter" href="https://wa.me/212706682004" target="_blank" rel="noopener">
+    تواصل معانا فواتساب
+  </a>
+  <p class="am-foot">الطلب والدفع والتوصيل كيتفقو عليه فواتساب.</p>
+</footer>
+
+<!-- product sheet -->
+<div id="sheetWrap" class="am-sheetwrap" hidden>
+  <div id="sheetBackdrop" class="am-backdrop"></div>
+  <div class="am-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+    <div class="am-sheet-grab"></div>
+    <div id="sheetPhoto" class="am-sheet-photo"></div>
+    <h2 id="sheetName" class="am-sheet-name"></h2>
+    <p id="sheetPrice" class="am-sheet-price"></p>
+    <div id="sheetSizesWrap" class="am-sizes-wrap">
+      <span class="am-label">القياس</span>
+      <div id="sheetSizes" class="am-sizes"></div>
+    </div>
+    <p id="sheetNote" class="am-sheet-note"></p>
+    <a id="sheetOrder" class="am-btn am-btn-wa" href="#" target="_blank" rel="noopener">اطلب فواتساب</a>
+    <button id="sheetClose" class="am-btn am-btn-ghost" type="button">سد</button>
+  </div>
+</div>
+
+<!-- editor -->
+<div id="editorWrap" class="am-sheetwrap" hidden>
+  <div id="editorBackdrop" class="am-backdrop"></div>
+  <div class="am-sheet am-sheet-tall" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="am-sheet-grab"></div>
+    <h2 id="editorTitle" class="am-sheet-name">منتج</h2>
+    <form id="editorForm" class="am-form" novalidate>
+      <label class="am-field">
+        <span class="am-label">صورة المنتج</span>
+        <input id="fPhoto" type="file" accept="image/*" class="am-file">
+      </label>
+      <div id="photoPreview" class="am-photo-preview" hidden></div>
+      <label class="am-field">
+        <span class="am-label">الاسم</span>
+        <input id="fName" type="text" placeholder="مثلا: هودي أسود" autocomplete="off">
+      </label>
+      <label class="am-field">
+        <span class="am-label">الثمن (بالدرهم)</span>
+        <input id="fPrice" type="text" inputmode="decimal" placeholder="مثلا: 199" autocomplete="off">
+      </label>
+      <label class="am-field">
+        <span class="am-label">القياسات (فرقهم بفاصلة)</span>
+        <input id="fSizes" type="text" placeholder="S, M, L, XL" autocomplete="off">
+      </label>
+      <label class="am-field">
+        <span class="am-label">ملاحظة (اختياري)</span>
+        <input id="fNote" type="text" placeholder="مثلا: قطن 100%" autocomplete="off">
+      </label>
+      <label class="am-check">
+        <input id="fAvailable" type="checkbox" checked>
+        <span>متوفر دابا</span>
+      </label>
+      <p id="editorErr" class="am-err" hidden></p>
+      <button id="editorSave" class="am-btn am-btn-light" type="submit">سجّل</button>
+      <button id="editorCancel" class="am-btn am-btn-ghost" type="button">إلغاء</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="am-toast" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
