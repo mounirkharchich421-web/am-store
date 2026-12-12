@@ -1,5 +1,5 @@
 /* AM Store — service worker (app shell cache) */
-var CACHE = 'amstore-v1';
+var CACHE = 'amstore-v2';
 var ASSETS = [
   './',
   './index.html',
